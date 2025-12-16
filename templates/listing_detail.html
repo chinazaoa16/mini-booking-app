@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+  <body>
+    <h1>{{ listing.title }}</h1>
+    <p>{{ listing.city }} • ${{ listing.price }}/night</p>
+    <p>{{ listing.desc }}</p>
+
+    <h2>Book this stay</h2>
+    <form method="POST">
+      Check-in: <input type="date" name="check_in" required><br><br>
+      Check-out: <input type="date" name="check_out" required><br><br>
+      <button type="submit">Book</button>
+    </form>
+
+    <br>
+    <a href="{{ url_for('listings') }}">Back to listings</a>
+  </body>
+</html>

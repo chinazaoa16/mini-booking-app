@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+  <body>
+    <h1>User Dashboard</h1>
+    <p>Logged in as: <b>{{ username }}</b></p>
+
+    <h2>Your Bookings</h2>
+    {% if bookings %}
+      <ul>
+        {% for b in bookings %}
+          <li>{{ b.listing_title }} ({{ b.check_in }} → {{ b.check_out }})</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>No bookings yet.</p>
+    {% endif %}
+
+    <a href="{{ url_for('listings') }}">Browse Listings</a> |
+    <a href="{{ url_for('logout') }}">Logout</a>
+  </body>
+</html>

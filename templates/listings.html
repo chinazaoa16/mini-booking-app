@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+  <body>
+    <h1>Listings</h1>
+
+    <ul>
+      {% for l in listings %}
+        <li>
+          <a href="{{ url_for('listing_detail', listing_id=l.id) }}">{{ l.title }}</a>
+          — {{ l.city }} — ${{ l.price }}/night
+        </li>
+      {% endfor %}
+    </ul>
+
+    <a href="{{ url_for('home') }}">Home</a>
+  </body>
+</html>
